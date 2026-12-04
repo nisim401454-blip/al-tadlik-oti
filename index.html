@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אל תדליק אותי!</title>
+<meta name="description" content="כמה נרות מדליקים היום, באיזה סדר, מתי בטבריה — ומה מברכים">
+<meta name="theme-color" content="#FFFDF9">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/i180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="אל תדליק אותי!">
+<meta property="og:title" content="אל תדליק אותי! 🕎">
+<meta property="og:description" content="כל ערב של חנוכה: כמה נרות, באיזה סדר, מתי מדליקים בטבריה ומה מברכים">
+<meta property="og:image" content="/i180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2C2C2A;--soft:#5F5E5A;--mute:#888780;--line:#E6E3DA;--bg:#FFFDF9;--coral:#D85A30;--coral-d:#993C1D;--gold:#FAC775;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:480px;margin:0 auto;padding:16px 20px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand img{width:40px;height:40px;border-radius:11px}
+.brand b{font-family:'Secular One',sans-serif;font-weight:400;font-size:20px;letter-spacing:-.3px}
+.brand b i{font-style:normal;color:var(--coral)}
+.nav{display:flex;gap:6px}
+.nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;color:var(--ink);cursor:pointer}
+.nav button:disabled{opacity:.3;cursor:default}
+.hero{display:flex;align-items:center;justify-content:space-between;margin-top:22px;gap:12px}
+.num{font-family:'Secular One',sans-serif;font-size:132px;line-height:.9;color:var(--coral);min-width:1ch;text-align:center}
+.hero h1{font-family:'Secular One',sans-serif;font-weight:400;font-size:30px;margin:0 0 4px;line-height:1.15}
+.hero .sub{font-size:15px;color:var(--soft);margin:0}
+.chip{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:99px;background:#FAECE7;color:var(--coral-d);margin-bottom:8px}
+.stage{margin:26px -8px 6px;padding:24px 4px 10px;position:relative}
+.men{display:flex;direction:ltr;justify-content:center;align-items:flex-end;gap:clamp(4px,2.2vw,12px);height:170px;position:relative;z-index:1}
+.slot{display:flex;flex-direction:column;align-items:center;width:clamp(22px,8vw,34px)}
+.fl{position:relative;width:18px;height:34px;margin-bottom:3px;opacity:0;transform:scale(.2);transform-origin:50% 100%;transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.on .fl{opacity:1;transform:scale(1)}
+.fl .glow{position:absolute;left:50%;top:40%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(circle,rgba(250,199,117,.55),rgba(216,90,48,.12) 45%,transparent 70%);animation:pulse 2.6s ease-in-out infinite}
+.fl .o,.fl .i{position:absolute;left:50%;bottom:0;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform-origin:50% 100%}
+.fl .o{width:16px;height:32px;margin-left:-8px;background:radial-gradient(ellipse at 50% 85%,#fff7d6 0%,#FAC775 35%,#EF8A3C 70%,rgba(216,90,48,.85) 100%);animation:flick 1.3s ease-in-out infinite alternate}
+.fl .i{width:7px;height:13px;margin-left:-3.5px;bottom:2px;background:radial-gradient(ellipse at 50% 80%,#fff 0%,#fff3c4 60%,rgba(255,243,196,0) 100%);animation:flick 1s ease-in-out infinite alternate-reverse}
+.wick{width:2px;height:7px;background:var(--ink);border-radius:1px}
+.cd{width:100%;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#3d3d3a,#2C2C2A 60%,#1e1e1c);position:relative}
+.cd.off{background:transparent;border:1.5px dashed #C9C6BC}
+.cd.sh{background:linear-gradient(90deg,#E8885E,var(--coral) 60%,#B84A24)}
+.base{height:10px;margin:0 6px;border-radius:0 0 10px 10px;background:var(--ink)}
+.lab{height:26px;margin-top:6px;display:flex;align-items:center;justify-content:center}
+.lab span{width:22px;height:22px;border-radius:50%;background:var(--coral);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(6px);transition:.3s}
+.lab span.sh{background:transparent;color:var(--coral-d);border:1.5px solid var(--coral);font-size:11px}
+.on .lab span,.lab span.show{opacity:1;transform:none}
+@keyframes flick{0%{transform:scaleY(1) scaleX(1) rotate(-1.5deg)}25%{transform:scaleY(1.08) scaleX(.94) rotate(1.5deg)}50%{transform:scaleY(.95) scaleX(1.04) rotate(-.5deg)}75%{transform:scaleY(1.1) scaleX(.92) rotate(2deg)}100%{transform:scaleY(1.02) scaleX(.98) rotate(-2deg)}}
+@keyframes pulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.fl .o,.fl .i,.fl .glow{animation:none}}
+.replay{display:flex;justify-content:center;margin:2px 0 18px}
+.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.order{font-size:14px;color:var(--soft);text-align:center;margin:-8px 0 18px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.time{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.time .t{font-family:'Secular One',sans-serif;font-size:40px;line-height:1}
+.time .k{font-size:13px;color:var(--mute)}
+.time .w{font-size:16px;font-weight:500}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0;line-height:1.6;border-top:1px dashed var(--line);padding-top:10px}
+.seg{display:flex;background:#F3F1EA;border-radius:99px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;font:inherit;font-size:15px;font-weight:500;border:0;background:transparent;border-radius:99px;padding:9px;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bl{font-size:19px;line-height:1.85;margin:0 0 12px;font-family:'Frank Ruhl Libre',Heebo,serif}
+.bl:last-child{margin-bottom:0}
+.bl small{display:block;font-family:Heebo;font-size:12px;color:var(--mute);line-height:1.4}
+details{margin-top:4px}
+summary{cursor:pointer;font-weight:500;font-size:15px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:'+';color:var(--coral);font-size:20px;line-height:1}
+details[open] summary::after{content:'–'}
+details p{font-size:16px;line-height:1.85;margin:10px 0 0}
+.h2{font-family:'Secular One';font-size:18px;margin:22px 0 10px}
+footer{text-align:center;font-size:12px;color:var(--mute);margin-top:26px;line-height:1.7}
+.share{display:flex;justify-content:center;margin-top:16px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/" aria-label="אל תדליק אותי! — לערב של היום">
+      <img src="/logo.svg" alt="">
+      <b>אל תדליק אותי<i>!</i></b>
+    </a>
+    <div class="nav">
+      <button id="prev" aria-label="הערב הקודם">›</button>
+      <button id="next" aria-label="הערב הבא">‹</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <div>
+      <span class="chip" id="chip"></span>
+      <h1 id="title"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="num" id="num" aria-hidden="true"></div>
+  </section>
+
+  <div class="stage">
+    <div class="men" id="men" role="img" aria-label=""></div>
+    <div class="base" aria-hidden="true"></div>
+  </div>
+  <p class="order" id="order"></p>
+  <div class="replay"><button class="btn" id="replay">🔥 תראה לי שוב את סדר ההדלקה</button></div>
+
+  <div class="card">
+    <div class="time">
+      <div><div class="k" id="tk">אפשר להדליק מ־</div><div class="w" id="tw"></div></div>
+      <div class="t" id="tt"></div>
+    </div>
+    <p class="note" id="tn"></p>
+  </div>
+
+  <div class="h2">הברכות</div>
+  <div class="seg" role="group" aria-label="נוסח">
+    <button data-n="s" aria-pressed="true">ספרד / עדות המזרח</button>
+    <button data-n="a" aria-pressed="false">אשכנז</button>
+  </div>
+  <div class="card" id="bless"></div>
+  <div class="card">
+    <details>
+      <summary>אחרי ההדלקה</summary>
+      <div id="after"></div>
+    </details>
+  </div>
+
+  <div class="share"><button class="btn" id="share">שתפו עם המשפחה</button></div>
+  <footer>
+    הזמנים מחושבים לטבריה. בכל ספק — לפי לוח הקהילה והרב שלכם.<br>
+    חנוכה שמח! 🕎
+  </footer>
+</div>
+
+<script>
+(function(){
+var LAT=32.7922,LNG=35.5312;
+// ערב הנר הראשון (תאריך לועזי)
+var STARTS={2026:[12,4],2027:[12,24],2028:[12,12],2029:[12,1],2030:[12,20]};
+var NAMES=['','הנר הראשון','הנר השני','הנר השלישי','הנר הרביעי','הנר החמישי','הנר השישי','הנר השביעי','זאת חנוכה'];
+var DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+var HEB=['','כ״ה בכסלו','כ״ו בכסלו','כ״ז בכסלו','כ״ח בכסלו','כ״ט בכסלו','ל׳ בכסלו','א׳ בטבת','ב׳ בטבת'];
+
+function sunMin(y,m,d,zen){var r=Math.PI/180,jd=Date.UTC(y,m-1,d,12)/864e5+2440587.5,T=(jd-2451545)/36525,
+L=(280.46646+T*(36000.76983+T*.0003032))%360,M=357.52911+T*(35999.05029-.0001537*T),e=.016708634-T*(.000042037+1.267e-7*T),
+C=Math.sin(M*r)*(1.914602-T*(.004817+1.4e-5*T))+Math.sin(2*M*r)*(.019993-.000101*T)+Math.sin(3*M*r)*.000289,
+om=125.04-1934.136*T,lam=L+C-.00569-.00478*Math.sin(om*r),ob=23+(26+(21.448-T*(46.815+T*(.00059-T*.001813)))/60)/60+.00256*Math.cos(om*r),
+dec=Math.asin(Math.sin(ob*r)*Math.sin(lam*r)),yv=Math.pow(Math.tan(ob*r/2),2),
+eq=4/r*(yv*Math.sin(2*L*r)-2*e*Math.sin(M*r)+4*e*yv*Math.sin(M*r)*Math.cos(2*L*r)-.5*yv*yv*Math.sin(4*L*r)-1.25*e*e*Math.sin(2*M*r)),
+ha=Math.acos(Math.cos(zen*r)/(Math.cos(LAT*r)*Math.cos(dec))-Math.tan(LAT*r)*Math.tan(dec))/r;return 720-4*LNG-eq+4*ha;}
+function israelOffset(y,m,d){var dt=new Date(Date.UTC(y,m-1,d,12));var s=dt.toLocaleString('en-US',{timeZone:'Asia/Jerusalem',hour:'numeric',hour12:false});return (parseInt(s,10)-12)*60;}
+function hhmm(y,m,d,zen,shift){var t=Math.round(sunMin(y,m,d,zen)+israelOffset(y,m,d)+(shift||0));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+
+function today(){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+function startOf(y){var s=STARTS[y];return s?new Date(Date.UTC(y,s[0]-1,s[1])):null;}
+function addDays(d,n){return new Date(d.getTime()+n*864e5);}
+
+var T=today(),Y=T.getUTCFullYear(),S=startOf(Y),mode='during',night=1;
+var diff=S?Math.round((T-S)/864e5):null;
+if(S&&diff<0){mode='before';night=1;}
+else if(S&&diff<=7){night=diff+1;}
+else{var S2=startOf(Y+1);if(S2){S=S2;mode='before';night=1;}else{mode='during';}}
+var qn=+new URLSearchParams(location.search).get('n');if(qn>=1&&qn<=8&&S){night=qn;}
+var countdown=S?Math.round((S-T)/864e5):0;
+var nus='s';try{nus=localStorage.getItem('nusach')||'s';}catch(e){}
+
+var men=document.getElementById('men'),timers=[];
+function build(n){
+  timers.forEach(clearTimeout);timers=[];
+  var order=[8,7,6,5,3,2,1,0],lit={},lab={},h='';
+  for(var i=0;i<n;i++){lit[order[i]]=1;lab[order[n-1-i]]=i+1;}
+  for(var s=0;s<9;s++){var sh=s===4,on=sh||lit[s],H=sh?112:84;
+    h+='<div class="slot" data-s="'+s+'"><div class="fl">'+(on?'<span class="glow"></span><span class="o"></span><span class="i"></span>':'')+'</div>'+
+    (on?'<div class="wick"></div>':'<div style="height:7px"></div>')+
+    '<div class="cd '+(sh?'sh':on?'':'off')+'" style="height:'+H+'px"></div>'+
+    '<div class="lab">'+(sh?'<span class="sh">ש</span>':lab[s]?'<span>'+lab[s]+'</span>':'')+'</div></div>';}
+  men.innerHTML=h;
+  men.setAttribute('aria-label','חנוכייה עם '+n+' נרות ושמש. מדליקים קודם את השמש, ואז את הנר השמאלי ביותר וממשיכים ימינה.');
+  var slots=men.children,seq=[4];for(var k=1;k<=n;k++)seq.push(order[n-k]);
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  seq.forEach(function(s,idx){timers.push(setTimeout(function(){slots[s].classList.add('on');},still?0:350+idx*650));});
+}
+
+function render(){
+  var eve=addDays(S,night-1),y=eve.getUTCFullYear(),m=eve.getUTCMonth()+1,d=eve.getUTCDate(),wd=eve.getUTCDay();
+  var isToday=mode==='during'&&+eve===+T;
+  document.getElementById('num').textContent=night;
+  document.getElementById('title').textContent=NAMES[night];
+  document.getElementById('sub').textContent=night+' נרות + שמש'+(y===2026?' · ליל '+HEB[night]:'');
+  var chip;
+  if(mode==='before'&&night===1&&countdown>0)chip=countdown===1?'מחר בערב מתחילים!':'עוד '+countdown+' ימים לחנוכה';
+  else chip=isToday?'הערב · יום '+DAYS[wd]:'יום '+DAYS[wd]+' · '+d+'.'+m;
+  document.getElementById('chip').textContent=chip;
+  var sunset=hhmm(y,m,d,90.833);
+  var tk=document.getElementById('tk'),tw=document.getElementById('tw'),tt=document.getElementById('tt'),tn=document.getElementById('tn');
+  if(wd===5){tk.textContent='ערב שבת — מדליקים';tw.textContent='לפני נרות שבת';tt.textContent=hhmm(y,m,d,90.833,-20);
+    tn.textContent='קודם נרות חנוכה ואחר כך נרות שבת (כ־20 דק׳ לפני השקיעה בטבריה, '+sunset+'). שימו מספיק שמן או נרות גדולים שידלקו לפחות חצי שעה אחרי צאת הכוכבים.';}
+  else if(wd===6){tk.textContent='מוצאי שבת — מדליקים';tw.textContent='אחרי צאת השבת';tt.textContent=hhmm(y,m,d,98.5);
+    tn.textContent='מחכים לצאת השבת. יש מבדילים ואחר כך מדליקים, ויש מדליקים לפני ההבדלה — לפי המנהג שלכם.';}
+  else{tk.textContent='אפשר להדליק מ־';tw.textContent='השקיעה בטבריה';tt.textContent=sunset;
+    tn.textContent='הנרות צריכים לדלוק לפחות חצי שעה אחרי צאת הכוכבים.'+(nus==='a'?' יש מבני אשכנז הנוהגים להדליק בצאת הכוכבים.':'');}
+  document.getElementById('order').innerHTML='מוסיפים נר חדש בכל ערב משמאל לקודם.<br>מדליקים את <b>השמש</b>, ואחריו מהנר <b>השמאלי</b> (החדש) ימינה.';
+  document.getElementById('prev').disabled=night<=1;document.getElementById('next').disabled=night>=8;
+  renderBless();build(night);
+}
+
+var B='בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם';
+function renderBless(){
+  var a=nus==='a',h='';
+  h+='<p class="bl"><small>ברכה ראשונה</small>'+B+' אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר '+(a?'שֶׁל ':'')+'חֲנֻכָּה.</p>';
+  h+='<p class="bl"><small>ברכה שנייה</small>'+B+' שֶׁעָשָׂה נִסִּים לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה.</p>';
+  if(night===1)h+='<p class="bl"><small>ברכה שלישית — רק בערב הראשון</small>'+B+' שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה.</p>';
+  document.getElementById('bless').innerHTML=h;
+  document.getElementById('after').innerHTML='<p><b>הנרות הללו</b> — הנרות הללו אנו מדליקין על הניסים ועל הנפלאות ועל התשועות ועל המלחמות שעשית לאבותינו בימים ההם בזמן הזה, על ידי כהניך הקדושים. וכל שמונת ימי חנוכה הנרות הללו קודש הם, ואין לנו רשות להשתמש בהם אלא לראותם בלבד, כדי להודות ולהלל לשמך הגדול על ניסיך ועל נפלאותיך ועל ישועתך.</p>'+
+   (a?'<p><b>ואחר כך שרים "מעוז צור".</b></p>':'<p><b>ואחר כך אומרים "מזמור שיר חנוכת הבית לדוד" (תהילים ל).</b></p>');
+  document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.n===nus);});
+}
+document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){nus=b.dataset.n;try{localStorage.setItem('nusach',nus);}catch(e){}render();};});
+document.getElementById('prev').onclick=function(){if(night>1){night--;render();}};
+document.getElementById('next').onclick=function(){if(night<8){night++;render();}};
+document.getElementById('replay').onclick=function(){build(night);};
+document.getElementById('share').onclick=function(){var d={title:'אל תדליק אותי!',text:'כמה נרות מדליקים הערב, באיזה סדר ומתי 🕎',url:location.origin};
+  if(navigator.share)navigator.share(d).catch(function(){});else{navigator.clipboard&&navigator.clipboard.writeText(d.url);this.textContent='הקישור הועתק ✓';}};
+if(!S){document.getElementById('title').textContent='חנוכה שמח!';}else render();
+})();
+</script>
+</body>
+</html>

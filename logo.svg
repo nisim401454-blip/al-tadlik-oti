@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" fill="#D85A30"/>
+  <circle cx="256" cy="168" r="96" fill="#EF8A55" opacity=".55"/>
+  <path d="M256 70 C306 128 326 164 310 196 C296 222 216 222 202 196 C186 164 206 128 256 70Z" fill="#FAC775"/>
+  <path d="M256 128 C280 156 288 174 280 190 C272 204 240 204 232 190 C224 174 232 156 256 128Z" fill="#FFF8E8"/>
+  <line x1="256" y1="206" x2="256" y2="232" stroke="#2C2C2A" stroke-width="9" stroke-linecap="round"/>
+  <rect x="188" y="230" width="136" height="216" rx="26" fill="#FFF4EC"/>
+  <path d="M188 262 Q188 230 214 230 L250 230 Q250 258 236 262 Q228 296 214 290 Q206 262 188 262Z" fill="#FBE3D3"/>
+  <circle cx="228" cy="312" r="19" fill="#fff" stroke="#2C2C2A" stroke-width="5"/>
+  <circle cx="288" cy="312" r="19" fill="#fff" stroke="#2C2C2A" stroke-width="5"/>
+  <circle cx="230" cy="303" r="8" fill="#2C2C2A"/>
+  <circle cx="290" cy="303" r="8" fill="#2C2C2A"/>
+  <ellipse cx="258" cy="370" rx="11" ry="15" fill="#2C2C2A"/>
+  <path d="M344 250 C352 264 356 272 352 280 C348 288 336 288 332 280 C328 272 334 264 344 250Z" fill="#85B7EB"/>
+  <path d="M206 286 Q216 276 230 280 M270 280 Q284 276 294 286" stroke="#2C2C2A" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>
