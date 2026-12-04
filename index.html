@@ -183,8 +183,8 @@ function build(n){
     '<div class="cd '+(sh?'sh':on?'':'off')+'" style="height:'+H+'px"></div>'+
     '<div class="lab">'+(sh?'<span class="sh">ש</span>':lab[s]?'<span>'+lab[s]+'</span>':'')+'</div></div>';}
   men.innerHTML=h;
-  men.setAttribute('aria-label','חנוכייה עם '+n+' נרות ושמש. מדליקים קודם את השמש, ואז את הנר השמאלי ביותר וממשיכים ימינה.');
-  var slots=men.children,seq=[4];for(var k=1;k<=n;k++)seq.push(order[n-k]);
+  men.setAttribute('aria-label','חנוכייה עם '+n+' נרות ושמש. מדליקים מהנר השמאלי ביותר וממשיכים ימינה. '+(nus==='a'?'את השמש מדליקים לפני הברכות.':'את השמש מדליקים בסוף.'));
+  var slots=men.children,seq=[];for(var k=1;k<=n;k++)seq.push(order[n-k]);if(nus==='a')seq.unshift(4);else seq.push(4);
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   seq.forEach(function(s,idx){timers.push(setTimeout(function(){slots[s].classList.add('on');},still?0:350+idx*650));});
 }
@@ -209,7 +209,7 @@ function render(){
     tn.textContent='מנהג ספרד ועדות המזרח: בצאת הכוכבים. השקיעה בטבריה '+sunset+'. הנרות צריכים לדלוק לפחות חצי שעה.';}
   else{tk.textContent='מדליקים ב־';tw.textContent='השקיעה בטבריה';tt.textContent=sunset;
     tn.textContent='מנהג אשכנז: בשקיעת החמה. הנרות צריכים לדלוק לפחות חצי שעה אחרי צאת הכוכבים.';}
-  document.getElementById('order').innerHTML='מוסיפים נר חדש בכל ערב משמאל לקודם.<br>מדליקים את <b>השמש</b>, ואחריו מהנר <b>השמאלי</b> (החדש) ימינה.';
+  document.getElementById('order').innerHTML='מוסיפים נר חדש בכל ערב משמאל לקודם.<br>'+(nus==='a'?'מדליקים את <b>השמש</b> לפני הברכות, ואיתו מהנר <b>השמאלי</b> (החדש) ימינה.':'מברכים, מדליקים מהנר <b>השמאלי</b> (החדש) ימינה, ואת <b>השמש</b> מדליקים בסוף.');
   document.getElementById('prev').disabled=night<=1;document.getElementById('next').disabled=night>=8;
   renderBless();build(night);
 }
